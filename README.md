@@ -50,8 +50,25 @@ Tuned XGBoost (correlation features):
 
 | File | Description |
 |------|-------------|
-| `smoker_classification.py` | Full pipeline: EDA, feature configurations, model comparison, cross-validation, tuning, final predictions |
+| `smoker_classification.py` | Full pipeline, cleaned up: EDA, feature configurations, model comparison, cross-validation, tuning, final predictions |
+| `idk.py` | Original working script that produced the results, the predictions and the saved model |
 | `predictions.csv` | Predicted probability of smoking for each test `id` (10,000 rows) |
+| `tuned_xgboost.json` | Final tuned XGBoost model (300 trees), trained on the "Correlation matrix" features |
+
+## Using the saved model
+
+```python
+import pandas as pd
+import xgboost as xgb
+
+model = xgb.XGBClassifier()
+model.load_model("tuned_xgboost.json")
+
+df = pd.read_csv("smoker_test.csv")
+X = df.drop(columns=['id', 'hearing(left)', 'hearing(right)', 'Urine protein'])
+X = X[model.get_booster().feature_names]   # same columns, same order as training
+proba = model.predict_proba(X)[:, 1]
+```
 
 ## How to run
 

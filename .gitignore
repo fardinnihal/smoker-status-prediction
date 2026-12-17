@@ -7,6 +7,7 @@ sample_submission.csv
 
 # Generated model files and plots
 *.json
+!tuned_xgboost.json
 *.png
 
 # Python
