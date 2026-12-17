@@ -1,7 +1,12 @@
-# Smoker Status Prediction from Bio-Signals
+# Smoker Status Prediction from Bio-Signals: Tuned XGBoost Reaching 0.888 ROC-AUC
 
 Binary classification of smoking status from health check-up measurements
-(blood pressure, cholesterol, liver enzymes, body measurements, etc.).
+(blood pressure, cholesterol, liver enzymes, body measurements, etc.), using data
+in the style of the Kaggle Playground Series S3E24 competition.
+
+The tuned XGBoost model reaches **0.888 ROC-AUC and 0.806 accuracy** on a held-out
+validation set. That is a strong result for this task. It has not been scored on the
+official competition test set, so it is not directly comparable with the Kaggle leaderboard.
 
 ## Approach
 
