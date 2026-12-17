@@ -1,0 +1,17 @@
+# Datasets (not redistributed)
+smoker_train.csv
+smoker_test.csv
+train.csv
+test.csv
+sample_submission.csv
+
+# Generated model files and plots
+*.json
+*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
